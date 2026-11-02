@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.1
+
+- **Fixed: SayIntentions crashed west of the prime meridian** (e.g. flights to LFBD). The
+  longitude sent to the SimAPI is now always -180..180; a 0..360 value (359.4 instead of -0.6)
+  is the likely cause. Thanks to Carlos for the report.
+
 ## v1.2
 
 - **New Flight plan mode: "Don't load"** - for resuming a flight already in progress. Leaves

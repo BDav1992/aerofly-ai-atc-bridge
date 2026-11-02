@@ -2015,6 +2015,9 @@ class AeroflyToSayIntentionsUI:
         lon_raw = get_var("Aircraft.Longitude")
         lat_deg = math.degrees(lat_raw) if abs(lat_raw) <= 3.15 else lat_raw
         lon_deg = math.degrees(lon_raw) if abs(lon_raw) <= 6.3 else lon_raw
+        # Wrap to -180..180: a 0..360 longitude (359.4 instead of -0.6) west of the prime
+        # meridian crashed SayIntentions (user report, flight to LFBD).
+        lon_deg = ((lon_deg + 180.0) % 360.0) - 180.0
 
         alt_ft = get_var("Aircraft.Altitude", 0.0) * 3.28084
         height_ft = get_var("Aircraft.Height", 0.0) * 3.28084
